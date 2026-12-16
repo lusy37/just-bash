@@ -11,6 +11,7 @@
  *   3. stdin:   echo '{"key":"value"}' | namespace command
  */
 import { decodeBytesToUtf8, } from "just-bash";
+import { safeJsonParse, safeJsonParseObject } from "./parse-tool-args.js";
 // ── Naming ──────────────────────────────────────────────────────
 /**
  * Convert camelCase to kebab-case.
@@ -34,7 +35,7 @@ function coerceValue(raw) {
     if (raw === "")
         return "";
     try {
-        return JSON.parse(raw);
+        return safeJsonParse(raw);
     }
     catch {
         return raw;
@@ -62,8 +63,8 @@ export function parseToolCliArgs(args, stdin) {
     const trimmedStdin = stdin.trim();
     if (trimmedStdin) {
         try {
-            const parsed = JSON.parse(trimmedStdin);
-            if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            const parsed = safeJsonParseObject(trimmedStdin);
+            if (parsed) {
                 Object.assign(result, parsed);
             }
         }
@@ -92,7 +93,7 @@ export function parseToolCliArgs(args, stdin) {
     }
     if (jsonFlagValue !== undefined) {
         try {
-            const parsed = JSON.parse(jsonFlagValue);
+            const parsed = safeJsonParse(jsonFlagValue);
             result = Object.assign(Object.create(null), result, assertJsonObject(parsed, "--json"));
         }
         catch (error) {
@@ -134,7 +135,7 @@ export function parseToolCliArgs(args, stdin) {
         // Single positional arg that looks like JSON object
         if (remainingArgs.length === 1 && arg.startsWith("{")) {
             try {
-                const parsed = JSON.parse(arg);
+                const parsed = safeJsonParse(arg);
                 Object.assign(result, assertJsonObject(parsed, "positional JSON"));
             }
             catch (error) {

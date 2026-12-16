@@ -1,5 +1,13 @@
 # executor-tools-example
 
+## 1.0.18
+
+### Patch Changes
+
+- Updated dependencies [[`d4b8733`](https://github.com/vercel-labs/just-bash/commit/d4b87333903fe8a62cac62bc53867160b69402ed), [`0841633`](https://github.com/vercel-labs/just-bash/commit/0841633914f508a2da411b4c440a6c7536ab6e36)]:
+  - just-bash@3.6.5
+  - @just-bash/executor@7.0.5
+
 ## 1.0.17
 
 ### Patch Changes
